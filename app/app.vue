@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// Nuxt UI NavigationMenu links to each page required by the assignment.
 const links = [
   { label: 'Avaleht', to: '/' },
   { label: 'Cats', to: '/cats' },
