@@ -1,25 +1,34 @@
 <script setup lang="ts">
-const links = [
-  { label: 'Avaleht', to: '/' },
-  { label: 'Cats', to: '/cats' },
-  { label: 'Kittens', to: '/kittens' },
-  { label: 'Nuustik', to: '/nuustik' },
-  { label: 'Murka', to: '/murka' },
+// PrimeVue Menubar is used for the main blog navigation.
+const items = [
+  { label: 'Avaleht', icon: 'pi pi-home', to: '/' },
+  { label: 'Cats', icon: 'pi pi-images', to: '/cats' },
+  { label: 'Kittens', icon: 'pi pi-heart', to: '/kittens' },
+  { label: 'Nuustik', icon: 'pi pi-paw', to: '/nuustik' },
+  { label: 'Murka', icon: 'pi pi-cat', to: '/murka' },
 ];
 </script>
 
 <template>
   <div class="min-h-screen">
-    <header class="border-b border-gray-200 bg-white dark:bg-gray-950">
-      <UContainer class="flex flex-wrap items-center justify-between gap-4 py-4">
+    <header class="border-b border-surface-200 bg-surface-0">
+      <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-4">
         <NuxtLink to="/" class="text-xl font-bold">MM24 Blog</NuxtLink>
-        <UNavigationMenu :items="links" />
-      </UContainer>
+        <Menubar :model="items" class="flex-1">
+          <template #item="{ item, props }">
+            <NuxtLink v-if="item.to" :to="item.to" v-bind="props.action">
+              <span v-if="item.icon" :class="item.icon" />
+              <span>{{ item.label }}</span>
+            </NuxtLink>
+            <a v-else v-bind="props.action">
+              <span>{{ item.label }}</span>
+            </a>
+          </template>
+        </Menubar>
+      </div>
     </header>
-    <main>
-      <UContainer class="py-8">
-        <NuxtPage />
-      </UContainer>
+    <main class="mx-auto max-w-7xl px-4 py-8">
+      <NuxtPage />
     </main>
   </div>
 </template>
