@@ -12,6 +12,8 @@
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
     "@nuxt/ui": "^4.13.0",
+    "@primevue/nuxt-module": "^4.3.5",
+    "primevue": "^4.3.5",
     "nuxt": "^4.6.4",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.45",
