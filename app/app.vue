@@ -1,50 +1,26 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui';
-
-const route = useRoute();
-
-const items = computed<NavigationMenuItem[]>(() => [
-  // {
-  //   label: 'Docs',
-  //   to: '/docs/getting-started',
-  //   active: route.path.startsWith('/docs/getting-started'),
-  // },
-  // {
-  //   label: 'Components',
-  //   to: '/docs/components',
-  //   active: route.path.startsWith('/docs/components')
-  // },
-  // {
-  //   label: 'Figma',
-  //   to: 'https://go.nuxt.com/figma-ui',
-  //   target: '_blank'
-  // },
-  // {
-  //   label: 'Releases',
-  //   to: 'https://github.com/nuxt/ui/releases',
-  //   target: '_blank'
-  // },
-]);
+// Nuxt UI NavigationMenu links to each page required by the assignment.
+const links = [
+  { label: 'Avaleht', to: '/' },
+  { label: 'Cats', to: '/cats' },
+  { label: 'Kittens', to: '/kittens' },
+  { label: 'Nuustik', to: '/nuustik' },
+  { label: 'Murka', to: '/murka' },
+];
 </script>
+
 <template>
-   <ClientOnly>
-  <UApp>
-    <UHeader title="Blog">
-      <UNavigationMenu :items="items" />
-
-      <template #right>
-        <UColorModeButton />
-
-        <UTooltip text="Open on GitHub" :kbds="['meta', 'G']">
-          <UButton color="neutral" variant="ghost" to="https://github.com/nuxt/ui" target="_blank"
-            icon="i-simple-icons-github" aria-label="GitHub" />
-        </UTooltip>
-      </template>
-    </UHeader>
-    <NuxtRouteAnnouncer />
-    <UContainer>
-      <NuxtPage />
-    </UContainer>
-  </UApp>
-  </ClientOnly>
+  <div class="min-h-screen">
+    <header class="border-b border-gray-200 bg-white dark:bg-gray-950">
+      <UContainer class="flex flex-wrap items-center justify-between gap-4 py-4">
+        <NuxtLink to="/" class="text-xl font-bold">MM24 Blog</NuxtLink>
+        <UNavigationMenu :items="links" />
+      </UContainer>
+    </header>
+    <main>
+      <UContainer class="py-8">
+        <NuxtPage />
+      </UContainer>
+    </main>
+  </div>
 </template>
