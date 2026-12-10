@@ -1,50 +1,32 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui';
-
-const route = useRoute();
-
-const items = computed<NavigationMenuItem[]>(() => [
-  // {
-  //   label: 'Docs',
-  //   to: '/docs/getting-started',
-  //   active: route.path.startsWith('/docs/getting-started'),
-  // },
-  // {
-  //   label: 'Components',
-  //   to: '/docs/components',
-  //   active: route.path.startsWith('/docs/components')
-  // },
-  // {
-  //   label: 'Figma',
-  //   to: 'https://go.nuxt.com/figma-ui',
-  //   target: '_blank'
-  // },
-  // {
-  //   label: 'Releases',
-  //   to: 'https://github.com/nuxt/ui/releases',
-  //   target: '_blank'
-  // },
-]);
+// Element Plus menu is used for the main blog navigation.
+const activeIndex = computed(() => {
+  const path = useRoute().path;
+  return path === '/' ? '/' : path;
+});
+const links = [
+  { index: '/', label: 'Avaleht' },
+  { index: '/cats', label: 'Cats' },
+  { index: '/kittens', label: 'Kittens' },
+  { index: '/nuustik', label: 'Nuustik' },
+  { index: '/murka', label: 'Murka' },
+];
 </script>
+
 <template>
-   <ClientOnly>
-  <UApp>
-    <UHeader title="Blog">
-      <UNavigationMenu :items="items" />
-
-      <template #right>
-        <UColorModeButton />
-
-        <UTooltip text="Open on GitHub" :kbds="['meta', 'G']">
-          <UButton color="neutral" variant="ghost" to="https://github.com/nuxt/ui" target="_blank"
-            icon="i-simple-icons-github" aria-label="GitHub" />
-        </UTooltip>
-      </template>
-    </UHeader>
-    <NuxtRouteAnnouncer />
-    <UContainer>
+  <div class="min-h-screen">
+    <header class="border-b border-gray-200">
+      <div class="mx-auto flex max-w-7xl items-center gap-6 px-4 py-4">
+        <NuxtLink to="/" class="text-xl font-bold">MM24 Blog</NuxtLink>
+        <el-menu :default-active="activeIndex" mode="horizontal" router class="flex-1">
+          <el-menu-item v-for="link in links" :key="link.index" :index="link.index">
+            {{ link.label }}
+          </el-menu-item>
+        </el-menu>
+      </div>
+    </header>
+    <main class="mx-auto max-w-7xl px-4 py-8">
       <NuxtPage />
-    </UContainer>
-  </UApp>
-  </ClientOnly>
+    </main>
+  </div>
 </template>
