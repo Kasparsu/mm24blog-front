@@ -74,7 +74,6 @@ bun run preview
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
 
-
 # Komponendiraamistike praktiline võrdlus
 
 Iga raamistik on katsetamiseks eraldi harus. Kõik kolm haru lähtuvad algsest `main` harust.
